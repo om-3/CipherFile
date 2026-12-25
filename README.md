@@ -1,213 +1,108 @@
-<div align="center">
+# CipherFile
 
-<img src="https://readme-typing-svg.herokuapp.com?font=Orbitron&size=34&duration=3000&pause=1000&color=00F5FF&center=true&vCenter=true&width=900&lines=CipherFile;AES-256+File+Encryption;Secure+Fast+Privacy+Focused;Protect+Your+Sensitive+Files" />
+**Browser-based file encryption and decryption with AES-256-GCM.**
 
-# 🔐 CipherFile
+CipherFile is a Next.js application that uses the browser's native Web Crypto API to protect file contents without sending the selected file to an encryption server.
 
-### ⚡ Advanced Web-Based File Encryption & Decryption Platform
+[![Next.js](https://img.shields.io/badge/Next.js-15.3.8-black?logo=next.js)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Web Crypto](https://img.shields.io/badge/Web_Crypto-AES--256--GCM-16803C)](https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API)
 
-**Secure • Private • AES-256 • Cyber Security**
+## Features
 
-[![Stars](https://img.shields.io/github/stars/om-3/CipherFile?style=for-the-badge&logo=github&color=00F0FF)](https://github.com/om-3/CipherFile/stargazers)
-[![Forks](https://img.shields.io/github/forks/om-3/CipherFile?style=for-the-badge&logo=github&color=7000FF)](https://github.com/om-3/CipherFile/network/members)
-[![Repo Size](https://img.shields.io/github/repo-size/om-3/CipherFile?style=for-the-badge&color=00FFB3)](https://github.com/om-3/CipherFile)
-[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge&color=ff0055)](LICENSE)
+- Select or drag and drop a single file, then choose encryption or decryption.
+- Generate a fresh 256-bit AES key and random initialization vector for encryption.
+- Copy the exported JSON Web Key (JWK) for separate storage.
+- Decrypt with the matching JWK; AES-GCM rejects altered ciphertext or an incorrect key.
+- Download encrypted and decrypted bytes without sending them to a server.
+- Preview decoded text after decryption, switch themes, and see success or error feedback.
 
+## Preview
 
-<img src="https://komarev.com/ghpvc/?username=om-3&label=PROFILE+VIEWS&color=00F0FF&style=for-the-badge" />
+| Home | Choose action |
+| --- | --- |
+| ![Home](docs/home.png) | ![Choose action](docs/choose-action.png) |
 
-</div>
+| Encryption result | Decryption result |
+| --- | --- |
+| ![Encryption result](docs/encrypt-success.png) | ![Decryption result](docs/decrypt-success.png) |
 
----
+[Decryption interface](docs/decrypt-screen.png)
 
-## 🌌 About CipherFile
+## How it works
 
-**CipherFile** is a futuristic web-based file encryption and decryption platform built to provide powerful, military-grade protection for sensitive files.
+~~~mermaid
+flowchart LR
+  A[Local file] --> B[Browser Web Crypto]
+  B --> C[Encrypted download]
+  B --> D[Exported JWK]
+  C --> E[AES-GCM decryption]
+  D --> E
+  E --> F[Decrypted download]
+~~~
 
-In a world where digital privacy matters more than ever, CipherFile helps users securely encrypt files before storing or sharing them, preventing unauthorized access and keeping confidential information protected. 
+| Property | Implementation |
+| --- | --- |
+| Algorithm | AES-GCM, 256-bit generated keys |
+| IV | Random 12-byte value for each encryption |
+| Key representation | Exported and imported JWK JSON |
+| Encrypted file | IV followed by Web Crypto ciphertext and authentication tag |
+| Processing | FileReader, ArrayBuffer, Web Crypto and Blob downloads |
 
-Built using the browser’s native **Web Crypto API**, CipherFile delivers high-performance encryption while ensuring maximum privacy—your files stay on your device and are never uploaded to external servers.
+The exported key is **secret**. Keep it separate from the encrypted file and do not post it in issues, commits, or public messages. Losing the key means CipherFile cannot recover the data. Use a trusted browser and HTTPS (or localhost).
 
-> 🔒 **Your files. Your privacy. Your control.**
+## Getting started
 
----
+Recommended: Node.js 22 or 24, npm, Git, and a modern browser supporting Web Crypto.
 
-## ⚡ Core Features
-
-- **🔐 AES-256 Encryption:** Protect files using **AES-GCM (256-bit)**, an industry-standard cryptographic algorithm trusted for strong security.
-- **🔓 Secure File Decryption:** Decrypt files safely with secure authentication to ensure file integrity.
-- **⚡ Lightning Fast Performance:** Optimized encryption and decryption processes for smooth and rapid execution.
-- **🛡️ Privacy Focused:** Everything runs locally in your browser. **No cloud uploads. No tracking. No data storage.**
-- **📂 Multiple File Support:** Easily encrypt and decrypt important files of various formats.
-
----
-
-## 🔒 Encryption Architecture
-
-CipherFile uses **AES-256 GCM (Galois/Counter Mode)** powered by the browser's native **Web Crypto API**.
-
-### Security Specifications
-
-| Feature | Details |
-|----------|----------|
-| **Algorithm** | AES-GCM |
-| **Key Length** | 256-bit |
-| **Encryption Type** | Symmetric Encryption |
-| **Integrity Check** | Yes |
-| **Browser API** | Web Crypto API |
-| **Security Level** | Enterprise Grade |
-
-### Why AES-GCM?
-CipherFile utilizes AES-GCM because it provides:
-- ✅ **Confidentiality:** Protects file contents from unauthorized access.
-- ✅ **Authentication:** Detects any tampering attempts.
-- ✅ **High Performance:** Faster execution compared to older methods.
-- ✅ **Modern Security Standard:** More secure than CBC mode.
-
-**Example implementation:**
-```ts
-async function generateKey() {
-  const key = await crypto.subtle.generateKey(
-    { name: 'AES-GCM', length: 256 },
-    true,
-    ['encrypt', 'decrypt']
-  );
-  return key;
-}
-```
-
----
-
-## 🖥️ Tech Stack
-
-<div align="center">
-  <img src="https://skillicons.dev/icons?i=nextjs,ts,tailwind,nodejs,vscode,vercel" />
-</div>
-
-- ⚡ **Next.js** - React framework for production
-- 📘 **TypeScript** - Static typing for robust code
-- 🎨 **Tailwind CSS** - Utility-first styling
-- 🛡️ **Web Crypto API** - Native browser cryptography
-- 🟢 **Node.js** - Runtime environment
-
----
-
-## 📸 Project Preview
-
-<details>
-<summary><b>Click to view screenshots</b></summary>
-
-### 🏠 Home Screen
-<img src="./docs/home.png" width="900" alt="Home Screen"/>
-
-### ⚙️ Choose Action
-<img src="./docs/choose-action.png" width="900" alt="Choose Action"/>
-
-### 🔐 Encryption Success
-<img src="./docs/encrypt-success.png" width="900" alt="Encryption Success"/>
-
-### 🔓 Decryption Interface
-<img src="./docs/decrypt-screen.png" width="900" alt="Decryption Interface"/>
-
-### ✅ Decryption Success
-<img src="./docs/decrypt-success.png" width="900" alt="Decryption Success"/>
-
-</details>
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-- [Node.js](https://nodejs.org/) (v18 or later)
-- [Git](https://git-scm.com/)
-
-### Installation
-
-```bash
-# 1. Clone Repository
-git clone [https://github.com/om-3/CipherFile.git](https://github.com/om-3/CipherFile.git)
-
-# 2. Navigate to Project
+~~~bash
+git clone https://github.com/om-3/CipherFile.git
 cd CipherFile
-
-# 3. Install Dependencies
 npm install
-
-# 4. Run Development Server
 npm run dev
-```
-Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
+~~~
 
----
+Open http://localhost:3000.
 
-## 🎯 How To Use
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Development server on port 3000 |
+| `npm run build` | Production build |
+| `npm start` | Start the production build |
+| `npm run typecheck` | TypeScript checks |
 
-### 🔐 Encrypt File
-1. Upload the file you want to secure.
-2. Select the **Encrypt** option.
-3. Generate and save your secure AES-256 key.
-4. Download the newly encrypted file.
+## Usage
 
-### 🔓 Decrypt File
-1. Upload the encrypted file.
-2. Select the **Decrypt** option.
-3. Enter the exact key used during encryption.
-4. Download and restore your original file.
+1. Select a file and choose **Encrypt**.
+2. Save the generated JWK securely and download the encrypted file.
+3. To recover it, select the encrypted file, choose **Decrypt**, and paste the exact JWK.
+4. Download the decrypted result. Verify important files against the original before deleting the original.
 
----
+## Project structure
 
-## 📂 Folder Structure
+~~~text
+src/
+  app/                            Next.js pages, layout and global styles
+  components/cipherfile/          Encryption/decryption UI and crypto helpers
+  components/ui/                  Reusable interface components
+  hooks/                          Toast and responsive helpers
+  lib/                            Utility functions
+docs/                             Screenshots and project blueprint
+package.json                      Dependencies and scripts
+next.config.ts                    Next.js configuration
+~~~
 
-```text
-📦 CipherFile
-┣ 📂 docs               # Project screenshots
-┣ 📂 src
-┃ ┣ 📂 app              # Next.js app router pages
-┃ ┣ 📂 components       # Reusable UI components
-┃ ┣ 📂 lib              # Cryptography and utility functions
-┃ ┗ 📂 styles           # Global stylesheets
-┣ 📂 public             # Static assets
-┣ 📜 package.json
-┣ 📜 next.config.ts
-┣ 📜 tailwind.config.ts
-┣ 📜 tsconfig.json
-┗ 📜 README.md
-```
+## Current limitations and next steps
 
----
+- One file at a time; entire files are loaded into memory, so large files can be resource-intensive.
+- The text preview is not intended for binary files; use the downloaded file instead.
+- No password-based key recovery, streaming encryption or bulk processing is implemented.
+- Add automated round-trip, wrong-key and tamper-detection tests; improve large-file handling and key management.
+- This is a portfolio implementation, not an independently audited security product.
 
-## 🚀 Future Enhancements
-- [ ] Multi-file bulk encryption
-- [ ] Password-based encryption (PBKDF2)
-- [ ] Optional cloud backup integration
-- [ ] Local encryption history logs
-- [ ] Enhanced mobile responsiveness
+## License and contributions
 
----
+No repository-wide license file is currently present. Public visibility alone does not grant permission to redistribute the code. For changes, please discuss them with the maintainer before opening a pull request.
 
-## 🤝 Contribution
-Contributions make the open-source community a great place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
-
-1. Fork the Project
-2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the Branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
----
-
-## 👨‍💻 Author
-
-**OM YERPUDE**
-
-[![GitHub](https://img.shields.io/badge/GitHub-om--3-181717?style=for-the-badge&logo=github)](https://github.com/om-3)
-[![Instagram](https://img.shields.io/badge/Instagram-@_om__3.y-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/_om_3.y?igsh=MTA1aWYyYzRpczJueA==)
-
----
-
-<div align="center">
-  <img width="100%" src="https://raw.githubusercontent.com/andreasbm/readme/master/assets/lines/aqua.png" />
-  
-  ### ⚡ Securing Your Digital World with AES-256 Encryption ⚡
-</div>
+**Om Yerpude** · [GitHub](https://github.com/om-3) · [LinkedIn](https://www.linkedin.com/in/om-yerpude-dev)
